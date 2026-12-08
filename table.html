@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테스트케이스 표</title>
+<meta name="claude:search" content="수업 기준 양식에 맞춘 테스트케이스 표. ID, 관련 기능 ID, 확인할 것, 사전 조건, 절차, 기대 결과, 실제 결과, 판정, 비고 열로 되어 있고 칸을 눌러 바로 적을 수 있다. 무채색 표 형식의 QA 문서.">
+<style>
+:root{--bg:#F5F5F7;--card:#fff;--fg:#1D1D1F;--fg2:#6E6E73;--line:#E2E2E6;--head:#EFEFF2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B0B0D;--card:#1C1C1E;--fg:#F5F5F7;--fg2:#A1A1A6;--line:#2E2E32;--head:#26262A}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:32px max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:1280px;margin:0 auto}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--fg2);margin:0 0 24px}
+.box{background:var(--card);border-radius:12px;box-shadow:0 0 0 1px var(--line);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1200px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+th:last-child,td:last-child{border-right:0}
+th{background:var(--head);font-weight:600;white-space:nowrap}
+td[contenteditable]:focus{outline:2px solid var(--fg2);outline-offset:-2px}
+td.id{white-space:nowrap;font-weight:600}
+select{font:inherit;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+.ex td{color:var(--fg)}
+.g{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.g div{background:var(--card);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px 16px}
+.g b{display:block;margin-bottom:2px}.g span{color:var(--fg2);font-size:13px}
+.note{margin-top:20px;font-weight:600}
+button{font:inherit;border:0;background:var(--fg);color:var(--bg);border-radius:999px;padding:8px 16px;cursor:pointer;margin:16px 8px 0 0}
+</style></head><body><div class="w">
+<h1>롯데시네마 테스트케이스 표</h1>
+<p class="sub">확인할 것 하나에 케이스 하나. 칸을 눌러 바로 적을 수 있습니다. 롯데시네마 기능 정의서(F-01–F-10) 기준 초안입니다.</p>
+<div class="box"><table id="t">
+<thead><tr><th>ID</th><th>관련 기능 ID</th><th>확인할 것</th><th>사전 조건</th><th>절차</th><th>기대 결과</th><th>실제 결과</th><th>판정</th><th>비고</th></tr></thead>
+<tbody></tbody></table></div>
+<button id="add">행 추가</button><button id="copy">표 복사</button><span id="m" class="sub"></span>
+<p class="note">다른 사람이 이 한 건만 읽고 실행해도 같은 판정이 나와야 합니다.</p>
+<div class="g">
+<div><b>사전 조건</b><span>실행하기 전에 맞춰 둘 상태. 로그인 여부, 데이터, 시각</span></div>
+<div><b>절차</b><span>누르는 것과 입력하는 값을 순서대로. 값은 실제 숫자로</span></div>
+<div><b>기대 결과</b><span>화면에서 눈으로 확인할 수 있는 것. 문구, 값, 버튼 상태</span></div>
+<div><b>한 건에 하나</b><span>확인할 것 하나에 케이스 하나. 실패했을 때 원인을 알 수 있음</span></div>
+</div></div>
+<script>
+var DATA=[["TC-01", "F-01 특별관 정보 보기", "스페셜관을 고르면 정보 시트가 열림", "예매 시트가 열려 있음 · 고른 날짜와 영화관에 샤롯데 회차가 있음", "① 스페셜관 필터탭을 누름\n② 샤롯데 칩을 누름", "정보 시트에 스페셜관 이름 · 상영관 이미지 · 체감 문장 “넓은 전용 좌석과 웰컴 서비스로 누리는 단 하나의 프리미엄 상영관” · 요금 · [미리 체험] · [이 스페셜관 회차보기]가 보임"], ["TC-02", "F-01 특별관 정보 보기", "스페셜관을 고르기 전에는 자세히보기가 열리지 않음", "예매 시트가 열려 있음 · 스페셜관 칩을 아직 고르지 않음", "① 자세히보기 버튼을 누름", "“스페셜관을 먼저 선택해주세요.” 표시, 정보 시트는 열리지 않음"], ["TC-03", "F-01 특별관 정보 보기", "날짜를 바꿔도 고른 스페셜관이 유지됨", "샤롯데 칩이 선택됨 · 다음 날에도 같은 영화관에 샤롯데 회차가 있음", "① 날짜를 다음 날로 바꿈", "샤롯데 칩이 선택된 채 남고 그날 샤롯데 회차만 시간표에 보임"], ["TC-04", "F-02 특별관 상세 확인", "샤롯데가 있는 영화관이 빠짐없이 나옴", "스페셜관 소개 화면의 샤롯데 상세에 들어와 있음", "① ‘상영 중인 영화관’ 목록을 지역별로 모두 펼침\n② 지역 옆 개수를 모두 더함", "영화관 74곳이 모두 나오고 지역 옆 개수의 합이 74"], ["TC-05", "F-02 특별관 상세 확인", "샤롯데 상세에서 예매하면 샤롯데가 골라진 채 영화관 고르기가 열림", "스페셜관 소개 화면의 샤롯데 상세에 들어와 있음", "① [이 스페셜관으로 예매하기]를 누름", "영화관 고르기가 열리고 샤롯데가 선택된 상태로 보임"], ["TC-06", "F-03 통합 검색", "한 글자만 입력하면 안내가 나옴", "홈 화면, 검색창이 비어 있음", "① 검색창에 ‘성’ 한 글자를 입력함", "“영화 제목, 영화관, 지역, 이벤트로 찾을 수 있습니다.” 표시, 결과 목록은 없음"], ["TC-07", "F-03 통합 검색", "검색 결과가 없을 때 안내가 나옴", "홈 화면, 검색창이 비어 있음", "① 검색창에 ‘zzqq’를 입력함", "“검색 결과가 없습니다.” 표시"], ["TC-08", "F-03 통합 검색", "영화 + 지역 검색이면 그 지역 시간표가 맨 위에 나옴", "홈 화면 · 그 지역에 상영 중인 영화가 있음", "① 검색창에 ‘영화 이름 + 성남’을 입력함 (영화 이름은 프로토타입에 등록된 영화)", "맨 위에 성남 영화관의 오늘 시간표, 그 아래 영화 · 영화관 결과가 보임"], ["TC-09", "F-04 지역 기반 영화관 탐색", "두 글자 이상 검색하면 지역으로 나뉜 결과가 나옴", "예매 화면에서 영화관 칸을 눌러 선택 창이 열려 있음", "① 검색창에 ‘성남’을 입력함", "결과가 지역별로 나뉘어 보이고 성남에 있는 영화관이 포함됨"], ["TC-10", "F-04 지역 기반 영화관 탐색", "검색 결과가 없을 때 안내가 나옴", "영화관 선택 창이 열려 있음", "① 검색창에 ‘zzqq’를 입력함", "“검색 결과가 없습니다. 지역명이나 영화관명을 다시 확인해주세요.” 표시"], ["TC-11", "F-04 지역 기반 영화관 탐색", "영화관만 바뀌고 다른 조건은 유지됨", "영화 · 날짜 · 인원 · 스페셜관을 골라 둠", "① 영화관 칸을 누름\n② 다른 영화관을 고름", "고른 영화관의 시간표가 열리고 영화 · 날짜 · 인원 · 스페셜관은 그대로"], ["TC-12", "F-05 복수 영화관 비교", "같은 조건으로 다른 영화관을 볼 때 영화와 인원은 고정됨", "좌석 고르는 화면, 영화 1편 · 인원 2명을 고른 상태", "① ‘같은 조건으로 다른 영화관 보기’를 누름", "바텀시트가 열리고 상단에 영화 · 인원 2명이 고정 조건으로 보이며 바꿀 수 없음"], ["TC-13", "F-05 복수 영화관 비교", "같은 스페셜관 회차가 없으면 일반관 회차를 안내함", "바텀시트가 열림 · 샤롯데로 골랐는데 같은 시간대 샤롯데 회차가 없음", "① 관 종류 칩에서 샤롯데를 고름", "“같은 스페셜관(샤롯데) 회차가 없어 일반관 회차를 보여드려요.” 표시"], ["TC-14", "F-06 관람 목적별 탐색", "비어 있는 탭에 안내가 나옴", "홈의 관람 목적 버튼으로 들어옴 · 콘텐츠가 없는 탭이 있음", "① 콘텐츠가 없는 탭을 누름", "“해당하는 콘텐츠가 없습니다.” 표시"], ["TC-15", "F-06 관람 목적별 탐색", "GV 탭에서 영화를 고르면 영화관 목록이 바텀 시트로 열림", "GV·토크 탭에 콘텐츠가 있음", "① GV·토크 탭을 누름\n② 영화 1편을 고름", "바텀 시트가 열리고 그 조건으로 볼 수 있는 영화관 목록이 보임"], ["TC-16", "F-07 특별관 좌석 시야 확인", "판매된 좌석을 누르면 안내가 나옴", "‘좌석 시야 보기’ 화면 · 판매된 좌석이 있음", "① 판매된 좌석을 누름", "“이미 판매된 좌석이에요.” 잠깐 표시"], ["TC-17", "F-07 특별관 좌석 시야 확인", "다른 스페셜관을 봐도 예매 조건이 그대로 유지됨", "영화 · 날짜 · 인원을 정하고 좌석을 고른 뒤 ‘좌석 시야 보기’를 연 상태", "① 다른 스페셜관을 누름", "영화 · 날짜 · 인원 · 고른 좌석이 그대로"], ["TC-18", "F-08 홈 영화-특별관 매치 추천", "홈에서 추천 카드가 3–4개 나옴", "홈에 들어옴 · 추천 스페셜관 회차가 1곳 이상 남은 영화가 있음", "① 홈 화면의 ‘영화마다 잘 맞는 관을 추천해요’ 줄을 확인함", "카드가 3–4개 보이고 카드마다 포스터 · 제목 · 예고편 영상 · 1인 요금 · [추천 이유 보기]가 있음"], ["TC-19", "F-08 홈 영화-특별관 매치 추천", "보여 줄 영화가 없으면 줄이 숨겨짐", "추천 스페셜관 회차가 남은 영화가 하나도 없음", "① 홈에 들어옴", "추천 줄 전체가 보이지 않음"], ["TC-20", "F-09 특별관 미리 체험", "영상을 불러오지 못하면 정지 이미지 비교로 대신함", "체험 화면을 열었는데 영상을 불러오지 못하는 상태", "① 정보 시트의 [미리 체험]을 누름", "영상 대신 정지 이미지 비교가 보임"], ["TC-21", "F-09 특별관 미리 체험", "화면 아래에 유의 문구가 고정됨", "체험 화면을 염", "① 체험 화면 아래를 확인함", "“실제 관람 환경과 차이가 있을 수 있어요.” 고정 표시"], ["TC-22", "F-08 홈 영화-특별관 매치 추천", "카드를 누르면 그 영화에 맞는 관(추천 이유) 화면으로 이동하고 예매 조건이 유지됨", "홈에 추천 카드가 보임", "① 추천 카드를 누름\n② 추천 이유 화면에서 [이 관으로 예매하기]를 누름", "추천 이유 화면이 열리고, 예매 화면으로 넘어가도 영화관 · 영화 · 시간대가 그대로"], ["TC-23", "F-08 홈 영화-특별관 매치 추천", "카드를 누른 사이 회차가 매진되면 안내가 나옴", "홈에 추천 카드가 보임 · 그 카드의 회차가 막 매진됨", "① 추천 카드를 누름", "예매 화면에 “이 회차는 매진되었어요. 다른 회차를 골라주세요.” 표시"], ["TC-24", "F-08 홈 영화-특별관 매치 추천", "추천 이유가 없는 작품은 체감 문장으로 대신함", "추천 이유가 등록되지 않은 영화가 추천 카드에 있음", "① 그 영화 카드의 추천 이유 영역을 확인함", "추천 이유 대신 체감 문장(F-01)이 보임"], ["TC-25", "F-09 특별관 미리 체험", "다른 스페셜관 버튼을 누르면 체험 · 체감 문장 · 회차가 바뀜", "미리 체험 화면이 전체 화면으로 열려 있음 · 같은 영화관에 스페셜관이 2종류 이상 있음", "① 다른 스페셜관 버튼을 누름", "버튼이 선택됨으로 바뀌고 체험 · 체감 문장 · 회차가 그 스페셜관 것으로 바뀜"], ["TC-26", "F-09 특별관 미리 체험", "진동을 지원하지 않는 기기에서는 진동 버튼이 숨겨짐", "진동을 지원하지 않는 기기로 미리 체험 화면을 염", "① 체험 화면의 버튼을 확인함", "진동 버튼이 보이지 않음"], ["TC-27", "F-09 특별관 미리 체험", "닫으면 들어온 화면으로 돌아가고 예매 상태가 유지됨", "영화 · 날짜 · 영화관 · 인원 · 스페셜관을 고른 뒤 정보 시트 · 홈 · 예매 화면 중 한 곳에서 체험을 염", "① 체험 화면을 닫음", "들어온 화면의 같은 위치로 돌아가고 영화 · 날짜 · 영화관 · 인원 · 스페셜관이 그대로"], ["TC-28", "F-09 특별관 미리 체험", "[이 회차 예매하기]를 누르면 그 회차의 인원 · 좌석으로 이어짐", "미리 체험 화면에 그 영화의 가장 빠른 회차가 보임", "① [이 회차 예매하기]를 누름", "그 회차의 인원 · 좌석 고르기 화면이 열림"]];
+var b=document.querySelector('#t tbody');
+function sel(){return '<select><option>-</option><option>통과</option><option>실패</option></select>'}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function row(d){var r=b.insertRow();d=d||['TC-'+('0'+(b.rows.length+1)).slice(-2),'','','','','',''];
+ r.innerHTML='<td class="id">'+d[0]+'</td>'+[1,2,3,4,5].map(function(i){return '<td contenteditable>'+esc(d[i]||'').replace(/\n/g,'<br>')+'</td>'}).join('')+'<td contenteditable></td><td>'+sel()+'</td><td contenteditable></td>';}
+DATA.forEach(row);
+document.getElementById('add').onclick=function(){row()};
+document.getElementById('copy').onclick=function(){var L=[].map.call(document.querySelectorAll('#t tr'),function(r){return [].map.call(r.cells,function(c){var s=c.querySelector('select');return (s?s.value:c.innerText).replace(/\s+/g,' ').trim()}).join('\t')}).join('\n'),m=document.getElementById('m');
+ try{navigator.clipboard.writeText(L).then(function(){m.textContent='복사했어요'},function(){m.textContent='복사가 막혀 있어요'})}catch(e){m.textContent='복사가 막혀 있어요'}};
+</script></body></html>
